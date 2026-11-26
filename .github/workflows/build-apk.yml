@@ -22,28 +22,9 @@ jobs:
       - name: Create Android project
         run: flutter create --platforms=android .
 
-      - name: Check Android folder
+      - name: Show Android files
         run: |
-          echo "Isi folder:"
-          ls -la
-          echo "Isi folder android:"
-          ls -la android
-
-      - name: Fix AGP version
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-
-          path = Path("android/settings.gradle")
-          text = path.read_text()
-
-          text = text.replace(
-              'id("com.android.application") version "9.1.0"',
-              'id("com.android.application") version "9.1.1"'
-          )
-
-          path.write_text(text)
-          PY
+          find android -maxdepth 3 -type f | sort
 
       - name: Get dependencies
         run: flutter pub get
