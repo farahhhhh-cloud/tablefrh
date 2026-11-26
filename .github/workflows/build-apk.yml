@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Ambil source code
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Flutter
@@ -19,16 +19,21 @@ jobs:
         with:
           channel: stable
 
-      - name: Buat folder Android
+      - name: Create Android project
         run: flutter create . --platforms=android
 
-      - name: Install dependencies
+      - name: Fix Android Gradle Plugin
+        run: |
+          sed -i 's/id("com.android.application") version "9.1.0"/id("com.android.application") version "9.1.1"/' android/settings.gradle
+          sed -i 's/id '\''com.android.application'\'' version '\''9.1.0'\''/id '\''com.android.application'\'' version '\''9.1.1'\''/' android/settings.gradle
+
+      - name: Get dependencies
         run: flutter pub get
 
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Simpan APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: data-siswa-apk
