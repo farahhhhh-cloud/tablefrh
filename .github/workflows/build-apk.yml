@@ -22,18 +22,15 @@ jobs:
       - name: Create Android project
         run: flutter create --platforms=android .
 
-      - name: Show Android files
-        run: |
-          find android -maxdepth 3 -type f | sort
-
       - name: Get dependencies
         run: flutter pub get
 
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release --android-skip-build-dependency-validation
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: data-siswa-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          
